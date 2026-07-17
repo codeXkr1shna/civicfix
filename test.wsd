@@ -1,0 +1,43 @@
+@startuml
+' Apply Academic Styling
+skinparam defaultFontName "Times New Roman"
+skinparam packageStyle rectangle
+left to right direction
+
+actor "Admin" as admin
+actor "Skilled Manpower" as worker
+actor "Organization" as org
+
+rectangle "SkillLink System" {
+    usecase "Register & Login" as UC1
+    usecase "Manage Profile & Skills" as UC2
+    usecase "Update Availability" as UC3
+    usecase "Search Skilled Manpower" as UC4
+    usecase "Send Job Request" as UC5
+    usecase "Accept/Reject Requests" as UC6
+    usecase "Track Job History" as UC7
+    usecase "Mark Job Completed" as UC8
+    usecase "Manage Users & Categories" as UC9
+    usecase "Generate System Reports" as UC10
+    
+    (UC5) .> (UC4) : <<include>>
+}
+
+worker --> UC1
+worker --> UC2
+worker --> UC3
+worker --> UC6
+worker --> UC7
+
+org --> UC1
+org --> UC2
+org --> UC4
+org --> UC5
+org --> UC7
+org --> UC8
+
+admin --> UC1
+admin --> UC9
+admin --> UC10
+admin --> UC7
+@endum
